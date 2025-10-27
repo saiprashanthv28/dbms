@@ -30,7 +30,7 @@ public class SmartComplaintFrontend extends JFrame {
     private String currentStatus = "Pending"; // Default status
 
     // Database connection details
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/smart_complaints";
+    private static final String DB_URL = "jdbc:mysql://localhost:3306/complaint_db";
     private static final String DB_USER = "root";
     private static final String DB_PASSWORD = "";
 
@@ -553,7 +553,7 @@ static class UserDashboard extends JFrame {
     }
 
     private String getComplaintStatusFromDB(String trackingID) {
-        try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/smart_complaints", "root", "");
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
              PreparedStatement stmt = conn.prepareStatement("SELECT status FROM complaints WHERE tracking_id = ?")) {
             stmt.setString(1, trackingID);
             ResultSet rs = stmt.executeQuery();
@@ -614,7 +614,7 @@ static class AdminDashboard extends JFrame {
 
     private void loadComplaints() {
         tableModel.setRowCount(0); // Clear table
-        try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/smart_complaints", "root", "");
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery("SELECT * FROM complaints")) {
             while (rs.next()) {
@@ -632,7 +632,7 @@ static class AdminDashboard extends JFrame {
     }
 
     private void updateComplaintStatus(int id, String newStatus) {
-        try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/smart_complaints", "root", "");
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
              PreparedStatement stmt = conn.prepareStatement("UPDATE complaints SET status = ? WHERE id = ?")) {
             stmt.setString(1, newStatus);
             stmt.setInt(2, id);
@@ -738,11 +738,9 @@ static class AdminDashboard extends JFrame {
         final String finalRole = role;
         SwingUtilities.invokeLater(() -> {
             if ("Admin".equals(finalRole)) {
-                AdminDashboard adminDash = new AdminDashboard();
-                adminDash.setVisible(true);
+                new AdminDashboard().setVisible(true);
             } else {
-                UserDashboard userDash = new UserDashboard();
-                userDash.setVisible(true);
+                new UserDashboard().setVisible(true);
             }
         });
     }

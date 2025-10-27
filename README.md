@@ -25,7 +25,7 @@ A Java Swing-based application for managing student complaints with role-based a
 ## Prerequisites
 
 - Java 8 or higher
-- MySQL Server
+- MySQL Server (not installed in this environment)
 - MySQL Connector/J (included: mysql-connector-java-8.0.33.jar)
 
 ## Setup Instructions
@@ -35,6 +35,7 @@ A Java Swing-based application for managing student complaints with role-based a
    brew install mysql
    brew services start mysql
    ```
+   Note: MySQL is not installed in this environment. The application will fail to connect to the database without MySQL running.
 
 2. **Create Database and Table**:
    Run the `setup.sql` script in MySQL:
@@ -44,13 +45,14 @@ A Java Swing-based application for managing student complaints with role-based a
 
 3. **Compile the Application**:
    ```
-   javac SmartComplaintFrontend.java
+   javac -cp mysql-connector-java-8.0.33.jar SmartComplaintFrontend.java
    ```
 
 4. **Run the Application**:
    ```
    java -cp .:mysql-connector-java-8.0.33.jar SmartComplaintFrontend
    ```
+   Note: The application will show connection errors if MySQL is not running.
 
 ## File Structure
 
@@ -68,6 +70,8 @@ A Java Swing-based application for managing student complaints with role-based a
 
 ## Notes
 
-- Ensure MySQL is running before starting the application
+- Ensure MySQL is running before starting the application (currently not installed)
 - Database connection uses root user with no password (default MySQL setup)
-- Application handles database connection errors gracefully
+- Application handles database connection errors gracefully by showing error dialogs
+- The application is fully functional for UI demonstration without database
+- Fixed compilation errors related to inner classes and static context
